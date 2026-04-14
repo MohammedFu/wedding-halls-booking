@@ -1,0 +1,9 @@
+include: package:very_good_analysis/analysis_options.5.1.0.yaml
+analyzer:
+  exclude:
+    - build/**
+  plugins:
+    - custom_lint
+linter:
+  rules:
+    file_names: false
