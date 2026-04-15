@@ -27,7 +27,7 @@ def getKeyProperty(String propertyName, String defaultValue = null) {
 android {
     namespace = "app.downtheaisle"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "26.1.10909125"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8

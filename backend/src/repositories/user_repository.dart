@@ -58,7 +58,6 @@ class MongoUserRepository implements UserRepository {
     if (user.weddingDate != dbUser?.weddingDate) {
       modifier.set('weddingDate', user.weddingDate);
     }
-
     final result = await mongoDb.usersCollection.updateOne(
       where.eq('email', user.email),
       modifier,

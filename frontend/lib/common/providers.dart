@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/utils/extensions.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -9,13 +10,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'providers.g.dart';
 
 @riverpod
-Future<SharedPreferences> sharedPreferences(SharedPreferencesRef ref) {
+Future<SharedPreferences> sharedPreferences(Ref ref) {
   return SharedPreferences.getInstance();
 }
 
 @riverpod
-String baseUrl(BaseUrlRef ref) {
-  final baseUrl = dotenv.env['BASE_URL'];
+String baseUrl(Ref ref) {
+  const baseUrlOverride = String.fromEnvironment('BASE_URL');
+  final baseUrl = baseUrlOverride.isNotEmpty
+      ? baseUrlOverride
+      : dotenv.env['BASE_URL'];
   if (baseUrl == null) {
     throw Exception('BASE_URL not found in environment variables!');
   }
@@ -23,7 +27,7 @@ String baseUrl(BaseUrlRef ref) {
 }
 
 @riverpod
-Dio dio(DioRef ref) {
+Dio dio(Ref ref) {
   return Dio(
     BaseOptions(
       baseUrl: ref.watch(baseUrlProvider),

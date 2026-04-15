@@ -2,7 +2,10 @@ import 'package:core/models/auth/dta_user.dart';
 import 'package:dart_frog/dart_frog.dart';
 import 'package:mongo_dart/mongo_dart.dart';
 
+import '../repositories/booking_repository.dart';
+import '../repositories/catalog_repository.dart';
 import '../repositories/credential_manager.dart';
+import '../repositories/provider_repository.dart';
 import '../repositories/user_repository.dart';
 import 'custom_errors.dart';
 
@@ -14,6 +17,16 @@ extension RequestX on Request {
 
 extension MongoDbExtensions on Db {
   DbCollection get usersCollection => collection('users');
+  DbCollection get providerProfilesCollection =>
+      collection('provider_profiles');
+  DbCollection get servicesCollection => collection('services');
+  DbCollection get favoritesCollection => collection('favorites');
+  DbCollection get eventOrdersCollection => collection('event_orders');
+  DbCollection get reservationHoldsCollection =>
+      collection('reservation_holds');
+  DbCollection get reservationsCollection => collection('reservations');
+  DbCollection get paymentsCollection => collection('payments');
+  DbCollection get webhookEventsCollection => collection('webhook_events');
 }
 
 extension RequestContextX on RequestContext {
@@ -48,6 +61,9 @@ extension RequestContextX on RequestContext {
   }
 
   Future<UserRepository> injectUserRepository() => read();
+  Future<CatalogRepository> injectCatalogRepository() => read();
+  Future<BookingRepository> injectBookingRepository() => read();
+  Future<ProviderRepository> injectProviderRepository() => read();
   CredentialManager injectCredentialManager() => read();
   Future<Db> injectMongoDB() => read();
 }

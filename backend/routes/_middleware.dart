@@ -5,7 +5,10 @@ import 'package:mongo_dart/mongo_dart.dart';
 import 'package:shelf_cors_headers/shelf_cors_headers.dart';
 
 import '../src/models/token_config.dart';
+import '../src/repositories/booking_repository.dart';
+import '../src/repositories/catalog_repository.dart';
 import '../src/repositories/credential_manager.dart';
+import '../src/repositories/provider_repository.dart';
 import '../src/repositories/user_repository.dart';
 import '../src/utils/extensions.dart';
 
@@ -14,6 +17,9 @@ Handler middleware(Handler handler) {
       .use(requestLogger())
       .use(fromShelfMiddleware(corsHeaders()))
       .use(Middlewares.userRepository)
+      .use(Middlewares.catalogRepository)
+      .use(Middlewares.bookingRepository)
+      .use(Middlewares.providerRepository)
       .use(Middlewares.db)
       .use(Middlewares.credentialManager);
 }
@@ -23,6 +29,25 @@ class Middlewares {
 
   static final userRepository = provider<Future<UserRepository>>(
     (context) async => MongoUserRepository(
+      mongoDb: await context.injectMongoDB(),
+    ),
+  );
+
+  static final catalogRepository = provider<Future<CatalogRepository>>(
+    (context) async => MongoCatalogRepository(
+      mongoDb: await context.injectMongoDB(),
+    ),
+  );
+
+  static final bookingRepository = provider<Future<BookingRepository>>(
+    (context) async => MongoBookingRepository(
+      mongoDb: await context.injectMongoDB(),
+      catalogRepository: await context.injectCatalogRepository(),
+    ),
+  );
+
+  static final providerRepository = provider<Future<ProviderRepository>>(
+    (context) async => MongoProviderRepository(
       mongoDb: await context.injectMongoDB(),
     ),
   );

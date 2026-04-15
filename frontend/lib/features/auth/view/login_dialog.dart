@@ -1,6 +1,5 @@
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:core/models/auth/login_request.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/view/app_colors.dart';
@@ -42,6 +41,7 @@ class _LoginDialogState extends ConsumerState<LoginDialog> {
     });
 
     return AlertDialog(
+      scrollable: true,
       backgroundColor: appColors.primaryLight,
       title: const Text(
         'Login',
@@ -50,64 +50,62 @@ class _LoginDialogState extends ConsumerState<LoginDialog> {
           fontFamily: Constants.fontDMSerifDisplay,
         ),
       ),
-      content: Form(
-        key: formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            DTATextField(
-              useLightTheme: true,
-              labelText: 'E-mail',
-              controller: emailController,
-              validator: (email) => email?.isEmail ?? false
-                  ? null
-                  : 'Please enter a valid e-mail',
-              keyboardType: TextInputType.emailAddress,
-            ),
-            DTATextField(
-              useLightTheme: true,
-              labelText: 'Password',
-              isSecure: true,
-              isLastField: true,
-              controller: passwordController,
-              validator: (password) => password?.isNotEmpty ?? false
-                  ? null
-                  : 'Please enter a password',
-              keyboardType: TextInputType.visiblePassword,
-            ),
-            if (loginState.hasError)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Text(
-                  loginState.error is DioException
-                      ? (loginState.error as DioException?)
-                              ?.response
-                              ?.data
-                              .toString() ??
-                          'Unexpected error occurred! Please try again later.'
-                      : loginState.error.toString(),
-                  style: context.bodyMedium?.copyWith(color: appColors.accent),
-                ),
-              )
-            else
-              const SizedBox(height: 24),
-            DTAButton.filled(
-              enabled: !loginState.isLoading,
-              text: 'Submit',
-              onTap: () async {
-                if (formKey.currentState?.validate() ?? false) {
-                  final request = LoginRequest(
-                    email: emailController.text.trim(),
-                    password: passwordController.text.trim(),
-                  );
+      content: SizedBox(
+        width: 320,
+        child: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DTATextField(
+                useLightTheme: true,
+                labelText: 'E-mail',
+                controller: emailController,
+                validator: (email) => email?.isEmail ?? false
+                    ? null
+                    : 'Please enter a valid e-mail',
+                keyboardType: TextInputType.emailAddress,
+              ),
+              DTATextField(
+                useLightTheme: true,
+                labelText: 'Password',
+                isSecure: true,
+                isLastField: true,
+                controller: passwordController,
+                validator: (password) => password?.isNotEmpty ?? false
+                    ? null
+                    : 'Please enter a password',
+                keyboardType: TextInputType.visiblePassword,
+              ),
+              if (loginState.hasError)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    loginState.error.toString(),
+                    style:
+                        context.bodyMedium?.copyWith(color: appColors.accent),
+                  ),
+                )
+              else
+                const SizedBox(height: 24),
+              DTAButton.filled(
+                enabled: !loginState.isLoading,
+                text: 'Submit',
+                onTap: () async {
+                  if (formKey.currentState?.validate() ?? false) {
+                    final request = LoginRequest(
+                      email: emailController.text.trim(),
+                      password: passwordController.text.trim(),
+                    );
 
-                  await ref
-                      .read(authenticationProvider.notifier)
-                      .loginUser(request);
-                }
-              },
-            ),
-          ],
+                    await ref
+                        .read(authenticationProvider.notifier)
+                        .loginUser(request);
+                  }
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

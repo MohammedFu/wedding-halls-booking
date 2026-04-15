@@ -98,7 +98,6 @@ class TopSheet extends ConsumerWidget {
                                       color: appColors.secondaryDark,
                                       borderRadius: BorderRadius.circular(24),
                                     ),
-                                    // TODO(Shubham) : Replace `1` with `lastIndex`
                                     margin: index != 1
                                         ? const EdgeInsets.only(right: 24)
                                         : null,
