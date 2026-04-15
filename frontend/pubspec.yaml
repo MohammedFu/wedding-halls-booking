@@ -8,7 +8,8 @@ environment:
 
 dependencies:
   animations: ^2.0.11
-  awesome_extensions: ^2.0.17
+  awesome_extensions:
+    path: packages/awesome_extensions
   cached_network_image: ^3.4.1
   collection: ^1.18.0
   core:

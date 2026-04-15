@@ -1,4 +1,5 @@
 import 'package:core/models/auth/dta_user.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/providers.dart';
 import 'package:frontend/features/auth/provider/auth_providers.dart';
 import 'package:frontend/features/home/data/user_service.dart';
@@ -8,7 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'setup_profile_dialog_providers.g.dart';
 
 @riverpod
-UserService userService(UserServiceRef ref) {
+UserService userService(Ref ref) {
   return UserService(ref.watch(dioProvider));
 }
 

@@ -1,0 +1,12 @@
+name: awesome_extensions
+description: Minimal local compatibility layer for the app's extension usage.
+version: 0.0.1
+publish_to: 'none'
+
+environment:
+  sdk: ^3.5.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+

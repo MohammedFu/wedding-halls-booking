@@ -1,6 +1,7 @@
 import 'package:core/models/auth/dta_user.dart';
 import 'package:core/models/auth/login_request.dart';
 import 'package:core/models/auth/register_request.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/providers.dart';
 import 'package:frontend/features/auth/data/auth_service.dart';
 import 'package:frontend/features/home/data/user_service.dart';
@@ -13,7 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 part 'auth_providers.g.dart';
 
 @riverpod
-AuthService authService(AuthServiceRef ref) {
+AuthService authService(Ref ref) {
   return AuthService(ref.watch(dioProvider));
 }
 

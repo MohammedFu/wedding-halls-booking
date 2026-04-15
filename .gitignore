@@ -14,5 +14,6 @@
 *.mocks.*
 
 .idea
+.dev/
 
 .DS_Store

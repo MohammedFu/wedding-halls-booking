@@ -115,8 +115,7 @@ class BottomNavBarItem extends StatelessWidget {
     return SizedBox(
       width: context.width
           .subtract(bottomNavBarHorizontalPadding * 2)
-          .divide(MainScreenType.values.length)
-          .toDouble(),
+          .divide(MainScreenType.values.length),
       child: ZoomTapDetector(
         behavior: HitTestBehavior.translucent,
         onTap: onTap,
