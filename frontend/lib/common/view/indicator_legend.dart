@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class IndicatorLegend extends StatelessWidget {
   const IndicatorLegend({required this.text, required this.color, super.key});
@@ -26,8 +26,8 @@ class IndicatorLegend extends StatelessWidget {
             opacity: 0.8,
             child: Text(
               text,
-              style: const TextStyle(
-                fontFamily: Constants.fontKantumruy,
+              style: TextStyle(
+                fontFamily: context.bodyFontFamily,
                 fontSize: 12,
               ),
               maxLines: 1,

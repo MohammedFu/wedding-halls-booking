@@ -3,6 +3,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/common/view/app_colors.dart';
+import 'package:frontend/l10n/app_localizations.dart';
+import 'package:frontend/utils/constants.dart';
+import 'package:intl/intl.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,30 +14,9 @@ extension DateTimeX on DateTime {
     return year == other.year && month == other.month && day == other.day;
   }
 
-  String get monthName => switch (month) {
-        DateTime.january => 'Jan',
-        DateTime.february => 'Feb',
-        DateTime.march => 'Mar',
-        DateTime.april => 'Apr',
-        DateTime.may => 'May',
-        DateTime.june => 'Jun',
-        DateTime.july => 'Jul',
-        DateTime.august => 'Aug',
-        DateTime.september => 'Sep',
-        DateTime.october => 'Oct',
-        DateTime.november => 'Nov',
-        _ => 'Dec',
-      };
+  String get monthName => DateFormat.MMM().format(this);
 
-  String get dayName => switch (weekday) {
-        DateTime.sunday => 'Sunday',
-        DateTime.monday => 'Monday',
-        DateTime.tuesday => 'Tuesday',
-        DateTime.wednesday => 'Wednesday',
-        DateTime.thursday => 'Thursday',
-        DateTime.friday => 'Friday',
-        _ => 'Saturday',
-      };
+  String get dayName => DateFormat.EEEE().format(this);
 }
 
 extension ObjectX on Object {
@@ -62,6 +44,7 @@ class UserFacingException implements Exception {
 
 extension DioExceptionX on DioException {
   String get userFriendlyMessage {
+    final l10n = AppLocalizations.current();
     if (type == DioExceptionType.connectionTimeout ||
         type == DioExceptionType.sendTimeout ||
         type == DioExceptionType.receiveTimeout ||
@@ -69,20 +52,15 @@ extension DioExceptionX on DioException {
       final origin = requestOptions.uri.origin;
       final host = requestOptions.uri.host;
       final isLocalDevHost = host == '127.0.0.1' || host == 'localhost';
-      final androidHint =
-          !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-              ? ' On Android, localhost points to the device itself. '
-                  'If this is a real device, run adb reverse tcp:8080 '
-                  'tcp:8080 before launching the app. If this is an emulator, '
-                  'use http://10.0.2.2:8080 as BASE_URL instead.'
-              : '';
-
-      return 'Cannot reach the server at $origin. Make sure the backend is '
-          'running and reachable from this device.'
-          '${isLocalDevHost ? androidHint : ''}';
+      return l10n.cannotReachServer(
+        origin,
+        showAndroidHint: isLocalDevHost &&
+            !kIsWeb &&
+            defaultTargetPlatform == TargetPlatform.android,
+      );
     }
 
-    return response?.errorMessage ?? message ?? 'Unexpected error!';
+    return response?.errorMessage ?? message ?? l10n.unexpectedError;
   }
 }
 
@@ -97,6 +75,22 @@ extension ResponseX<T> on Response<T> {
 }
 
 extension BuildContextX on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
+
+  bool get isArabic => Localizations.localeOf(this).languageCode == 'ar';
+
+  String get displayFontFamily =>
+      isArabic ? Constants.fontElMessiri : Constants.fontDMSerifDisplay;
+
+  String get bodyFontFamily =>
+      isArabic ? Constants.fontElMessiri : Constants.fontKantumruy;
+
+  String get decorativeFontFamily =>
+      isArabic ? Constants.fontElMessiri : Constants.fontKrylon;
+
+  String get handwrittenFontFamily =>
+      isArabic ? Constants.fontElMessiri : Constants.fontComforter;
+
   void showSnackbar(String message) {
     ScaffoldMessenger.of(this)
       ..clearSnackBars()
@@ -104,7 +98,10 @@ extension BuildContextX on BuildContext {
         SnackBar(
           content: Text(
             message,
-            style: bodyMedium?.copyWith(color: appColors.secondaryDark),
+            style: bodyMedium?.copyWith(
+              color: appColors.secondaryDark,
+              fontFamily: bodyFontFamily,
+            ),
           ),
           backgroundColor: appColors.surface,
           behavior: SnackBarBehavior.floating,

@@ -5,7 +5,8 @@ import 'package:frontend/common/view/dta_icon.dart';
 import 'package:frontend/common/view/underlined_text.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/constants/assets.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
+import 'package:intl/intl.dart';
 
 class UpcomingTaskCard extends StatelessWidget {
   const UpcomingTaskCard({super.key});
@@ -25,11 +26,11 @@ class UpcomingTaskCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Upcoming',
+                    context.l10n.upcoming,
                     style: TextStyle(
-                      fontFamily: Constants.fontKantumruy,
+                      fontFamily: context.bodyFontFamily,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -39,7 +40,7 @@ class UpcomingTaskCard extends StatelessWidget {
                 ),
                 ZoomTapDetector(
                   onTap: () {},
-                  child: const UnderlinedText('View All Tasks'),
+                  child: UnderlinedText(context.l10n.viewAllTasks),
                 ),
               ],
             ),
@@ -47,10 +48,10 @@ class UpcomingTaskCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 12, bottom: 8),
             child: Text(
-              'Food Tasting',
+              context.l10n.foodTasting,
               style: context.titleLarge?.copyWith(
                 fontSize: 20,
-                fontFamily: Constants.fontDMSerifDisplay,
+                fontFamily: context.displayFontFamily,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -60,19 +61,21 @@ class UpcomingTaskCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 16),
             child: DefaultTextStyle(
               style: context.bodySmall!.copyWith(
-                fontFamily: Constants.fontKantumruy,
+                fontFamily: context.bodyFontFamily,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 12, bottom: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '12 June, Monday',
+                            DateFormat(
+                              'd MMMM, EEEE',
+                            ).format(DateTime(2026, 6, 12)),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -86,10 +89,10 @@ class UpcomingTaskCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 4, right: 24, bottom: 12),
                     child: Text(
-                      'F9 Caterers',
+                      context.l10n.upcomingTaskVendor,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.end,
@@ -121,7 +124,7 @@ class UpcomingTaskCard extends StatelessWidget {
                                 '1',
                                 style: context.bodyLarge?.copyWith(
                                   color: appColors.surface,
-                                  fontFamily: Constants.fontCalibri,
+                                  fontFamily: context.bodyFontFamily,
                                 ),
                               ),
                             ),

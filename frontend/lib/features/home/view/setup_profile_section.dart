@@ -10,7 +10,7 @@ import 'package:frontend/common/view/half_onion_dome_container.dart';
 import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/auth/provider/auth_providers.dart';
 import 'package:frontend/features/home/view/setup_profile_dialog.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class SetupProfileSection extends ConsumerWidget {
   const SetupProfileSection({super.key});
@@ -49,29 +49,28 @@ class SetupProfileSection extends ConsumerWidget {
                 children: [
                   Text(
                     userProfileState.maybeWhen(
-                      data: (user) =>
-                          'Hello${user != null ? ', ${user.firstName}' : ''}!',
-                      loading: () => 'Loading...',
+                      data: (user) => context.l10n.greeting(user?.firstName),
+                      loading: () => context.l10n.loading,
                       orElse: () => '',
                     ),
                     style: context.displaySmall?.copyWith(
-                      fontFamily: Constants.fontComforter,
+                      fontFamily: context.handwrittenFontFamily,
                     ),
                     maxLines: 2,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Add a detailed profile to get personalised suggestions',
+                    context.l10n.addDetailedProfile,
                     style: context.labelMedium?.copyWith(
                       color: appColors.secondaryDark.withOpacity(0.8),
-                      fontFamily: Constants.fontKantumruy,
+                      fontFamily: context.bodyFontFamily,
                       height: 1.5,
                     ),
                     maxLines: 3,
                   ),
                   const SizedBox(height: 16),
                   DTAButton.filled(
-                    text: 'Set up Profile',
+                    text: context.l10n.setUpProfile,
                     padding: const EdgeInsets.only(
                       left: 21.84,
                       top: 9,

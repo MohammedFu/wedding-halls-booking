@@ -4,7 +4,7 @@ import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/common/view/dta_icon.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/constants/assets.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 import 'package:intl/intl.dart';
 
 class TaskQuickDetailsCard extends StatelessWidget {
@@ -46,7 +46,7 @@ class TaskQuickDetailsCard extends StatelessWidget {
                 Text(
                   title,
                   style: context.bodySmall?.copyWith(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -64,7 +64,7 @@ class TaskQuickDetailsCard extends StatelessWidget {
                   style: context.displayLarge?.copyWith(
                     color: appColors.primaryDark,
                     fontSize: 56,
-                    fontFamily: Constants.fontDMSerifDisplay,
+                    fontFamily: context.displayFontFamily,
                     height: 1.5,
                   ),
                   children: [
@@ -72,7 +72,7 @@ class TaskQuickDetailsCard extends StatelessWidget {
                       text: ' $valueUnit',
                       style: context.titleMedium?.copyWith(
                         color: appColors.primaryDark,
-                        fontFamily: Constants.fontDMSerifDisplay,
+                        fontFamily: context.displayFontFamily,
                       ),
                     ),
                   ],
@@ -86,7 +86,7 @@ class TaskQuickDetailsCard extends StatelessWidget {
                   DateFormat('dd/MM/yyyy').format(dateTime),
                   style: context.bodySmall?.copyWith(
                     color: appColors.secondaryDark.withOpacity(0.8),
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                   ),
                 ),
                 DtaIcon(

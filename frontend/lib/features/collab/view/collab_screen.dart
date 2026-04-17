@@ -6,7 +6,6 @@ import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/features/collab/view/provider_console_widgets.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
 import 'package:frontend/features/marketplace/provider/marketplace_providers.dart';
-import 'package:frontend/utils/constants.dart';
 import 'package:frontend/utils/extensions.dart';
 
 class CollabScreen extends ConsumerStatefulWidget {
@@ -93,19 +92,18 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
           children: [
             Text(
-              'Provider Console',
+              context.l10n.providerConsole,
               style: TextStyle(
-                fontFamily: Constants.fontDMSerifDisplay,
+                fontFamily: context.displayFontFamily,
                 fontSize: 32,
                 color: appColors.secondaryDark,
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              'Onboard your business, publish services, and tune booking rules '
-              'without leaving the app.',
+              context.l10n.providerConsoleIntro,
               style: TextStyle(
-                fontFamily: Constants.fontKantumruy,
+                fontFamily: context.bodyFontFamily,
                 color: appColors.secondaryDark.withOpacity(0.7),
               ),
             ),
@@ -129,24 +127,31 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
                   crossAxisSpacing: 12,
                   childAspectRatio: 1.25,
                   children: [
-                    MetricCard('Business', summary.businessName),
-                    MetricCard('Active services', '${summary.activeServices}'),
+                    MetricCard(context.l10n.business, summary.businessName),
                     MetricCard(
-                      'Pending approvals',
+                      context.l10n.activeServices,
+                      '${summary.activeServices}',
+                    ),
+                    MetricCard(
+                      context.l10n.pendingApprovals,
                       '${summary.pendingReservations}',
                     ),
-                    MetricCard('Confirmed', '${summary.confirmedReservations}'),
                     MetricCard(
-                      'Revenue',
+                      context.l10n.confirmed,
+                      '${summary.confirmedReservations}',
+                    ),
+                    MetricCard(
+                      context.l10n.revenue,
                       '\$${summary.monthlyRevenue.toStringAsFixed(0)}',
                     ),
                     MetricCard(
-                      'Rating',
+                      context.l10n.rating,
                       summary.averageRating.toStringAsFixed(1),
                     ),
                   ],
                 ),
-                error: (error, _) => MetricCard('Provider status', '$error'),
+                error: (error, _) =>
+                    MetricCard(context.l10n.providerStatus, '$error'),
                 loading: () => const Padding(
                   padding: EdgeInsets.all(24),
                   child: Center(child: CircularProgressIndicator()),
@@ -194,9 +199,9 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
             if (hasProviderProfile) const SizedBox(height: 20),
             if (hasProviderProfile)
               Text(
-                'Your services',
+                context.l10n.yourServices,
                 style: TextStyle(
-                  fontFamily: Constants.fontDMSerifDisplay,
+                  fontFamily: context.displayFontFamily,
                   fontSize: 24,
                   color: appColors.secondaryDark,
                 ),
@@ -206,9 +211,9 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
               servicesAsync.when(
                 data: (response) {
                   if (response.items.isEmpty) {
-                    return const MetricCard(
-                      'No services yet',
-                      'Create your first listing to start taking bookings.',
+                    return MetricCard(
+                      context.l10n.noServicesYet,
+                      context.l10n.noServicesYetMessage,
                     );
                   }
                   return Column(
@@ -227,7 +232,8 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
                         .toList(),
                   );
                 },
-                error: (error, _) => MetricCard('Service manager', '$error'),
+                error: (error, _) =>
+                    MetricCard(context.l10n.serviceManager, '$error'),
                 loading: () => const Padding(
                   padding: EdgeInsets.all(24),
                   child: Center(child: CircularProgressIndicator()),
@@ -236,9 +242,9 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
             if (hasProviderProfile) const SizedBox(height: 20),
             if (hasProviderProfile)
               Text(
-                'Upcoming reservations',
+                context.l10n.upcomingReservations,
                 style: TextStyle(
-                  fontFamily: Constants.fontDMSerifDisplay,
+                  fontFamily: context.displayFontFamily,
                   fontSize: 24,
                   color: appColors.secondaryDark,
                 ),
@@ -248,10 +254,9 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
               reservationsAsync.when(
                 data: (response) {
                   if (response.items.isEmpty) {
-                    return const MetricCard(
-                      'No reservations yet',
-                      'Confirmed and approval-pending reservations will '
-                          'appear here.',
+                    return MetricCard(
+                      context.l10n.noReservationsYet,
+                      context.l10n.noReservationsYetMessage,
                     );
                   }
                   return Column(
@@ -286,7 +291,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
     final city = _businessCityController.text.trim();
     final coverageAreas = _csv(_coverageAreasController.text);
     if (businessName.isEmpty || description.isEmpty || city.isEmpty) {
-      context.showSnackbar('Fill in business name, description, and city.');
+      context.showSnackbar(context.l10n.fillBusinessFields);
       return;
     }
 
@@ -304,7 +309,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       ref
         ..invalidate(providerDashboardSummaryProvider)
         ..invalidate(providerServicesProvider);
-      context.showSnackbar('Provider profile created.');
+      context.showSnackbar(context.l10n.providerProfileCreated);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -323,7 +328,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         _serviceImageUrlController.text.trim().isEmpty ||
         _packageNameController.text.trim().isEmpty ||
         _packageDescriptionController.text.trim().isEmpty) {
-      context.showSnackbar('Complete the main service and package fields.');
+      context.showSnackbar(context.l10n.completeServiceFields);
       return;
     }
 
@@ -338,7 +343,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         ..invalidate(providerServicesProvider)
         ..invalidate(providerDashboardSummaryProvider)
         ..invalidate(catalogProvider);
-      context.showSnackbar('Service created and published.');
+      context.showSnackbar(context.l10n.serviceCreatedPublished);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -369,7 +374,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       ref
         ..invalidate(providerServicesProvider)
         ..invalidate(catalogProvider);
-      context.showSnackbar('Booking mode updated.');
+      context.showSnackbar(context.l10n.bookingModeUpdated);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -387,20 +392,20 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Edit pricing'),
+          title: Text(context.l10n.editPricing),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: priceController,
-                decoration: const InputDecoration(labelText: 'Base price'),
+                decoration: InputDecoration(labelText: context.l10n.basePrice),
                 keyboardType: TextInputType.number,
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: depositController,
-                decoration: const InputDecoration(
-                  labelText: 'Deposit percentage',
+                decoration: InputDecoration(
+                  labelText: context.l10n.depositPercentage,
                 ),
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
@@ -411,11 +416,11 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Save'),
+              child: Text(context.l10n.save),
             ),
           ],
         );
@@ -444,7 +449,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       ref
         ..invalidate(providerServicesProvider)
         ..invalidate(catalogProvider);
-      context.showSnackbar('Pricing updated.');
+      context.showSnackbar(context.l10n.pricingUpdated);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -472,30 +477,30 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
             return AlertDialog(
-              title: const Text('Edit availability'),
+              title: Text(context.l10n.editAvailability),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   TextField(
                     controller: slotController,
-                    decoration: const InputDecoration(
-                      labelText: 'Slot minutes',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.slotMinutes,
                     ),
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: leadController,
-                    decoration: const InputDecoration(
-                      labelText: 'Minimum lead hours',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.minimumLeadHours,
                     ),
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: maxBookingsController,
-                    decoration: const InputDecoration(
-                      labelText: 'Max bookings per slot',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.maxBookingsPerSlot,
                     ),
                     keyboardType: TextInputType.number,
                   ),
@@ -503,7 +508,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
                   SwitchListTile(
                     value: allowOvertime,
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Allow overtime'),
+                    title: Text(context.l10n.allowOvertime),
                     onChanged: (value) {
                       setDialogState(() => allowOvertime = value);
                     },
@@ -513,7 +518,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 FilledButton(
                   onPressed: () {
@@ -531,7 +536,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
                       ),
                     );
                   },
-                  child: const Text('Save'),
+                  child: Text(context.l10n.save),
                 ),
               ],
             );
@@ -557,7 +562,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       ref
         ..invalidate(providerServicesProvider)
         ..invalidate(catalogProvider);
-      context.showSnackbar('Availability updated.');
+      context.showSnackbar(context.l10n.availabilityUpdated);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -574,7 +579,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         ..invalidate(providerServicesProvider)
         ..invalidate(providerDashboardSummaryProvider)
         ..invalidate(catalogProvider);
-      context.showSnackbar('Service deactivated.');
+      context.showSnackbar(context.l10n.serviceDeactivated);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -592,7 +597,7 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         ..invalidate(providerReservationsProvider)
         ..invalidate(providerDashboardSummaryProvider)
         ..invalidate(currentEventOrderDetailsProvider);
-      context.showSnackbar('Reservation approved.');
+      context.showSnackbar(context.l10n.reservationApproved);
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');
@@ -608,19 +613,16 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Reject reservation'),
-          content: const Text(
-            'Rejecting this reservation will move the deposit into refund '
-            'review for the customer.',
-          ),
+          title: Text(context.l10n.rejectReservation),
+          content: Text(context.l10n.rejectReservationDescription),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Keep'),
+              child: Text(context.l10n.keep),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Reject'),
+              child: Text(context.l10n.reject),
             ),
           ],
         );
@@ -640,7 +642,9 @@ class _CollabScreenState extends ConsumerState<CollabScreen> {
         ..invalidate(providerReservationsProvider)
         ..invalidate(providerDashboardSummaryProvider)
         ..invalidate(currentEventOrderDetailsProvider);
-      context.showSnackbar('Reservation rejected. Refund review started.');
+      context.showSnackbar(
+        context.l10n.reservationRejectedRefundReviewStarted,
+      );
     } catch (e) {
       if (!mounted) return;
       context.showSnackbar('$e');

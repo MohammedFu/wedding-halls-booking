@@ -1,13 +1,13 @@
-<h1 align="center">Down The Aisle 💍</h1>
+<h1 align="center">مناسباتي 💍</h1>
 <p align="center">A multiplatform wedding planner app that helps you manage all your wedding-related tasks from A to Z 💒</p>
 
 # 🚧 Work In Progress
 
-Please note that `Down The Aisle` is currently a work-in-progress. Due to lack of time in my schedule, only a few preview features have been implemented and deployed for demonstration purposes. The goal is to demonstrate that a multiplatform full-stack system can be written only using the `Dart` ecosystem.
+Please note that `مناسباتي` is currently a work-in-progress. Due to lack of time in my schedule, only a few preview features have been implemented and deployed for demonstration purposes. The goal is to demonstrate that a multiplatform full-stack system can be written only using the `Dart` ecosystem.
 
 # 🧐 Features
 
-You can check the latest Web deployment of `Down The Aisle` [here](https://shubhamsinghshubham777.github.io/down_the_aisle/)
+You can check the latest Web deployment of `مناسباتي` [here](https://sdseeefnoin.github.io/munasabati/)
 
 ## 🔐 Authentication
 
@@ -32,23 +32,23 @@ Pick and choose your favourite vendor teams (food, venue, etc.)
 The frontend app supports all platforms officially supported by Flutter 🙌🏼🥳
 
 | Android                                        | iOS                                          | macOS                                        | Web                                        | Windows                                        | Linux                                        |
-|------------------------------------------------|----------------------------------------------|----------------------------------------------|--------------------------------------------|------------------------------------------------|----------------------------------------------|
+| ---------------------------------------------- | -------------------------------------------- | -------------------------------------------- | ------------------------------------------ | ---------------------------------------------- | -------------------------------------------- |
 | <img src="assets/logo_android.svg" width=64 /> | <img src="assets/logo_apple.svg" width=64 /> | <img src="assets/logo_apple.svg" width=64 /> | <img src="assets/logo_web.svg" width=64 /> | <img src="assets/logo_windows.svg" width=64 /> | <img src="assets/logo_linux.svg" width=64 /> |
 
 # 💻 Tech Stack
 
 This is a full-stack repository that contains code for both the `frontend` and `backend` apps. The collective tech-stack is as follows:
 
-| Category                          |                                                    |                                                       |
-|-----------------------------------|----------------------------------------------------|-------------------------------------------------------|
-| **Programming Language (Common)** | <img src="assets/logo_dart.svg" width=48 />        | [Dart](https://dart.dev)                              |
-| **Frontend Framework**            | <img src="assets/logo_flutter.svg" width=48 />     | [Flutter](https://flutter.dev)                        |
-| **Backend Framework**             | <img src="assets/logo_dart_frog.svg" width=48 />   | [Dart Frog](https://dartfrog.vgv.dev)                 |
-| **Database (Backend)**            | <img src="assets/logo_mongo_db.svg" width=48 />    | [Mongo DB](https://www.mongodb.com)                   |
-| **CI / CD**                       | <img src="assets/logo_github.svg" width=48 />      | [GitHub Actions](https://github.com/features/actions) |
-| **Version Management (Flutter)**  | <img src="assets/logo_fvm.svg" width=48 />         | [FVM](https://fvm.app)                                |
-| **Hosting (Backend App)**    | <img src="assets/logo_globe.svg" width=48 />       | [Globe](https://globe.dev)                            |
-| **Hosting (Frontend Web App)**         | <img src="assets/logo_github.svg" width=48 />      | [GitHub Pages](https://pages.github.com)              |
+| Category                          |                                                  |                                                       |
+| --------------------------------- | ------------------------------------------------ | ----------------------------------------------------- |
+| **Programming Language (Common)** | <img src="assets/logo_dart.svg" width=48 />      | [Dart](https://dart.dev)                              |
+| **Frontend Framework**            | <img src="assets/logo_flutter.svg" width=48 />   | [Flutter](https://flutter.dev)                        |
+| **Backend Framework**             | <img src="assets/logo_dart_frog.svg" width=48 /> | [Dart Frog](https://dartfrog.vgv.dev)                 |
+| **Database (Backend)**            | <img src="assets/logo_mongo_db.svg" width=48 />  | [Mongo DB](https://www.mongodb.com)                   |
+| **CI / CD**                       | <img src="assets/logo_github.svg" width=48 />    | [GitHub Actions](https://github.com/features/actions) |
+| **Version Management (Flutter)**  | <img src="assets/logo_fvm.svg" width=48 />       | [FVM](https://fvm.app)                                |
+| **Hosting (Backend App)**         | <img src="assets/logo_globe.svg" width=48 />     | [Globe](https://globe.dev)                            |
+| **Hosting (Frontend Web App)**    | <img src="assets/logo_github.svg" width=48 />    | [GitHub Pages](https://pages.github.com)              |
 
 # 👨‍💻 Contribution
 
@@ -93,5 +93,6 @@ fvm dart run build_runner watch --delete-conflicting-outputs
 The requirement I faced while developing the `frontend` module of this system (i.e. to achieve a smooth transition while switching between pages while also being able to maintain their states) forced me to take inspiration from the world and create + publish my own first flutter library called `easy_animated_indexed_stack`.
 
 You can find it on:
+
 1. pub.dev ([easy_animated_indexed_stack](https://pub.dev/packages/easy_animated_indexed_stack))
 2. And I have also written a [Medium article](https://medium.com/@shubhamsinghshubham777/animate-screen-switches-for-indexedstack-in-flutter-a66fe488006b) explaining and demonstrating the need behind it and its benefits

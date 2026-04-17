@@ -3,7 +3,8 @@ import 'package:core/models/marketplace/catalog_models.dart';
 import 'package:core/models/marketplace/enums.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/common/view/app_colors.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
+import 'package:intl/intl.dart';
 
 class ProviderOnboardingCard extends StatelessWidget {
   const ProviderOnboardingCard({
@@ -35,45 +36,44 @@ class ProviderOnboardingCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Provider onboarding',
+            context.l10n.providerOnboarding,
             style: TextStyle(
-              fontFamily: Constants.fontDMSerifDisplay,
+              fontFamily: context.displayFontFamily,
               fontSize: 24,
               color: appColors.secondaryDark,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Create the business profile customers will see before you start '
-            'publishing services.',
+            context.l10n.providerOnboardingDescription,
             style: TextStyle(
-              fontFamily: Constants.fontKantumruy,
+              fontFamily: context.bodyFontFamily,
               color: appColors.secondaryDark.withOpacity(0.7),
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: businessNameController,
-            decoration: const InputDecoration(labelText: 'Business name'),
+            decoration: InputDecoration(labelText: context.l10n.businessName),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: businessCityController,
-            decoration: const InputDecoration(labelText: 'Primary city'),
+            decoration: InputDecoration(labelText: context.l10n.primaryCity),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: coverageAreasController,
-            decoration: const InputDecoration(
-              labelText: 'Coverage areas',
-              hintText: 'Aden, Sanaa',
+            decoration: InputDecoration(
+              labelText: context.l10n.coverageAreas,
+              hintText: context.l10n.coverageAreasHint,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: businessDescriptionController,
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Description'),
+            decoration: InputDecoration(labelText: context.l10n.description),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -82,8 +82,8 @@ class ProviderOnboardingCard extends StatelessWidget {
               onPressed: isSubmitting ? null : onSubmit,
               child: Text(
                 isSubmitting
-                    ? 'Creating profile...'
-                    : 'Create provider profile',
+                    ? context.l10n.creatingProfile
+                    : context.l10n.createProviderProfile,
               ),
             ),
           ),
@@ -172,9 +172,9 @@ class ServiceComposerCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Create service',
+            context.l10n.createService,
             style: TextStyle(
-              fontFamily: Constants.fontDMSerifDisplay,
+              fontFamily: context.displayFontFamily,
               fontSize: 24,
               color: appColors.secondaryDark,
             ),
@@ -182,12 +182,12 @@ class ServiceComposerCard extends StatelessWidget {
           const SizedBox(height: 16),
           DropdownButtonFormField<ServiceCategory>(
             value: selectedCategory,
-            decoration: const InputDecoration(labelText: 'Category'),
+            decoration: InputDecoration(labelText: context.l10n.category),
             items: ServiceCategory.values
                 .map(
                   (category) => DropdownMenuItem(
                     value: category,
-                    child: Text(categoryLabel(category)),
+                    child: Text(context.l10n.categoryLabel(category)),
                   ),
                 )
                 .toList(),
@@ -196,13 +196,13 @@ class ServiceComposerCard extends StatelessWidget {
           const SizedBox(height: 12),
           TextField(
             controller: serviceTitleController,
-            decoration: const InputDecoration(labelText: 'Service title'),
+            decoration: InputDecoration(labelText: context.l10n.serviceTitle),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: serviceDescriptionController,
             maxLines: 3,
-            decoration: const InputDecoration(labelText: 'Description'),
+            decoration: InputDecoration(labelText: context.l10n.description),
           ),
           const SizedBox(height: 12),
           Row(
@@ -210,14 +210,14 @@ class ServiceComposerCard extends StatelessWidget {
               Expanded(
                 child: TextField(
                   controller: serviceCityController,
-                  decoration: const InputDecoration(labelText: 'City'),
+                  decoration: InputDecoration(labelText: context.l10n.city),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: TextField(
                   controller: serviceLocationController,
-                  decoration: const InputDecoration(labelText: 'Location'),
+                  decoration: InputDecoration(labelText: context.l10n.location),
                 ),
               ),
             ],
@@ -225,22 +225,22 @@ class ServiceComposerCard extends StatelessWidget {
           const SizedBox(height: 12),
           TextField(
             controller: serviceImageUrlController,
-            decoration: const InputDecoration(labelText: 'Image URL'),
+            decoration: InputDecoration(labelText: context.l10n.imageUrl),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: serviceTagsController,
-            decoration: const InputDecoration(
-              labelText: 'Tags',
-              hintText: 'luxury, indoor, floral',
+            decoration: InputDecoration(
+              labelText: context.l10n.tags,
+              hintText: context.l10n.tagsHint,
             ),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: serviceThemesController,
-            decoration: const InputDecoration(
-              labelText: 'Themes',
-              hintText: 'Royal, Modern',
+            decoration: InputDecoration(
+              labelText: context.l10n.themes,
+              hintText: context.l10n.themesHint,
             ),
           ),
           const SizedBox(height: 12),
@@ -252,7 +252,8 @@ class ServiceComposerCard extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Base price'),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.basePrice),
                 ),
               ),
               const SizedBox(width: 12),
@@ -262,8 +263,8 @@ class ServiceComposerCard extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Deposit percentage',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.depositPercentage,
                   ),
                 ),
               ),
@@ -278,8 +279,8 @@ class ServiceComposerCard extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Weekend multiplier',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.weekendMultiplier,
                   ),
                 ),
               ),
@@ -290,8 +291,8 @@ class ServiceComposerCard extends StatelessWidget {
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Overtime hourly rate',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.overtimeHourlyRate,
                   ),
                 ),
               ),
@@ -300,13 +301,15 @@ class ServiceComposerCard extends StatelessWidget {
           const SizedBox(height: 12),
           TextField(
             controller: packageNameController,
-            decoration: const InputDecoration(labelText: 'Package name'),
+            decoration: InputDecoration(labelText: context.l10n.packageName),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: packageDescriptionController,
             maxLines: 2,
-            decoration: const InputDecoration(labelText: 'Package description'),
+            decoration: InputDecoration(
+              labelText: context.l10n.packageDescription,
+            ),
           ),
           const SizedBox(height: 12),
           Row(
@@ -316,7 +319,7 @@ class ServiceComposerCard extends StatelessWidget {
                   controller: durationHoursController,
                   keyboardType: TextInputType.number,
                   decoration:
-                      const InputDecoration(labelText: 'Duration hours'),
+                      InputDecoration(labelText: context.l10n.durationHours),
                 ),
               ),
               const SizedBox(width: 12),
@@ -325,7 +328,7 @@ class ServiceComposerCard extends StatelessWidget {
                   controller: guestCapacityController,
                   keyboardType: TextInputType.number,
                   decoration:
-                      const InputDecoration(labelText: 'Guest capacity'),
+                      InputDecoration(labelText: context.l10n.guestCapacity),
                 ),
               ),
             ],
@@ -333,9 +336,9 @@ class ServiceComposerCard extends StatelessWidget {
           const SizedBox(height: 12),
           TextField(
             controller: inclusionsController,
-            decoration: const InputDecoration(
-              labelText: 'Inclusions',
-              hintText: 'Chauffeur, decor kit, lights',
+            decoration: InputDecoration(
+              labelText: context.l10n.inclusions,
+              hintText: context.l10n.inclusionsHint,
             ),
           ),
           const SizedBox(height: 12),
@@ -345,7 +348,8 @@ class ServiceComposerCard extends StatelessWidget {
                 child: TextField(
                   controller: slotMinutesController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Slot minutes'),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.slotMinutes),
                 ),
               ),
               const SizedBox(width: 12),
@@ -354,7 +358,7 @@ class ServiceComposerCard extends StatelessWidget {
                   controller: minLeadHoursController,
                   keyboardType: TextInputType.number,
                   decoration:
-                      const InputDecoration(labelText: 'Min lead hours'),
+                      InputDecoration(labelText: context.l10n.minLeadHours),
                 ),
               ),
               const SizedBox(width: 12),
@@ -362,8 +366,8 @@ class ServiceComposerCard extends StatelessWidget {
                 child: TextField(
                   controller: maxBookingsController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Max bookings per slot',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.maxBookingsPerSlot,
                   ),
                 ),
               ),
@@ -373,13 +377,13 @@ class ServiceComposerCard extends StatelessWidget {
           SwitchListTile(
             value: instantBookable,
             contentPadding: EdgeInsets.zero,
-            title: const Text('Instant booking'),
+            title: Text(context.l10n.instantBooking),
             onChanged: onInstantBookableChanged,
           ),
           SwitchListTile(
             value: allowOvertime,
             contentPadding: EdgeInsets.zero,
-            title: const Text('Allow overtime'),
+            title: Text(context.l10n.allowOvertime),
             onChanged: onAllowOvertimeChanged,
           ),
           SizedBox(
@@ -387,7 +391,9 @@ class ServiceComposerCard extends StatelessWidget {
             child: FilledButton(
               onPressed: isSubmitting ? null : onSubmit,
               child: Text(
-                isSubmitting ? 'Creating service...' : 'Create service',
+                isSubmitting
+                    ? context.l10n.creatingService
+                    : context.l10n.createService,
               ),
             ),
           ),
@@ -438,14 +444,16 @@ class ProviderServiceCard extends StatelessWidget {
                 child: Text(
                   service.title,
                   style: TextStyle(
-                    fontFamily: Constants.fontDMSerifDisplay,
+                    fontFamily: context.displayFontFamily,
                     fontSize: 24,
                     color: appColors.secondaryDark,
                   ),
                 ),
               ),
               Chip(
-                label: Text(service.active ? 'Active' : 'Inactive'),
+                label: Text(
+                  service.active ? context.l10n.active : context.l10n.inactive,
+                ),
                 backgroundColor: service.active
                     ? appColors.primaryLight
                     : appColors.secondaryLight,
@@ -454,10 +462,10 @@ class ProviderServiceCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '${categoryLabel(service.category)} - ${service.city} - '
+            '${context.l10n.categoryLabel(service.category)} - ${service.city} - '
             '${service.location}',
             style: TextStyle(
-              fontFamily: Constants.fontKantumruy,
+              fontFamily: context.bodyFontFamily,
               color: appColors.secondaryDark.withOpacity(0.7),
             ),
           ),
@@ -465,7 +473,7 @@ class ProviderServiceCard extends StatelessWidget {
           Text(
             service.description,
             style: TextStyle(
-              fontFamily: Constants.fontKantumruy,
+              fontFamily: context.bodyFontFamily,
               color: appColors.secondaryDark,
               height: 1.4,
             ),
@@ -477,35 +485,42 @@ class ProviderServiceCard extends StatelessWidget {
             children: [
               Chip(
                 label: Text(
-                  'Base \$${service.pricingRule.basePrice.toStringAsFixed(0)}',
+                  context.l10n.basePriceChip(
+                    service.pricingRule.basePrice,
+                  ),
                 ),
               ),
               Chip(
                 label: Text(
-                  service.bookingRules.mode == BookingMode.instant
-                      ? 'Instant booking'
-                      : 'Approval required',
+                  context.l10n.bookingModeLabel(service.bookingRules.mode),
                 ),
               ),
               Chip(
                 label: Text(
-                  'Slot ${service.bookingRules.slotMinutes} min',
+                  context.l10n.slotMinutesChip(
+                    service.bookingRules.slotMinutes,
+                  ),
                 ),
               ),
               Chip(
                 label: Text(
-                  'Lead ${service.bookingRules.minLeadHours}h',
+                  context.l10n.leadHoursChip(
+                    service.bookingRules.minLeadHours,
+                  ),
                 ),
               ),
               Chip(
                 label: Text(
-                  'Max ${service.bookingRules.maxBookingsPerSlot}/slot',
+                  context.l10n.maxBookingsChip(
+                    service.bookingRules.maxBookingsPerSlot,
+                  ),
                 ),
               ),
               Chip(
                 label: Text(
-                  'Deposit '
-                  '${(service.pricingRule.depositPercentage * 100).round()}%',
+                  context.l10n.depositPercentChip(
+                    (service.pricingRule.depositPercentage * 100).round(),
+                  ),
                 ),
               ),
             ],
@@ -517,19 +532,19 @@ class ProviderServiceCard extends StatelessWidget {
             children: [
               OutlinedButton(
                 onPressed: onEditPricing,
-                child: const Text('Edit pricing'),
+                child: Text(context.l10n.editPricing),
               ),
               OutlinedButton(
                 onPressed: onEditAvailability,
-                child: const Text('Edit availability'),
+                child: Text(context.l10n.editAvailability),
               ),
               OutlinedButton(
                 onPressed: onToggleBookingMode,
-                child: const Text('Toggle booking mode'),
+                child: Text(context.l10n.toggleBookingMode),
               ),
               TextButton(
                 onPressed: onDeactivate,
-                child: const Text('Deactivate'),
+                child: Text(context.l10n.deactivate),
               ),
             ],
           ),
@@ -560,7 +575,7 @@ class MetricCard extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: Constants.fontKantumruy,
+              fontFamily: context.bodyFontFamily,
               color: appColors.secondaryDark.withOpacity(0.6),
             ),
           ),
@@ -568,7 +583,7 @@ class MetricCard extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: Constants.fontDMSerifDisplay,
+              fontFamily: context.displayFontFamily,
               fontSize: 24,
               color: appColors.secondaryDark,
             ),
@@ -623,17 +638,17 @@ class ProviderReservationCard extends StatelessWidget {
                     Text(
                       reservation.serviceTitle,
                       style: TextStyle(
-                        fontFamily: Constants.fontDMSerifDisplay,
+                        fontFamily: context.displayFontFamily,
                         fontSize: 22,
                         color: appColors.secondaryDark,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${reservation.startAt.toLocal()} - '
+                      '${DateFormat('EEE, MMM d - h:mm a').format(reservation.startAt.toLocal())} - '
                       '${reservation.providerName}',
                       style: TextStyle(
-                        fontFamily: Constants.fontKantumruy,
+                        fontFamily: context.bodyFontFamily,
                         color: appColors.secondaryDark.withOpacity(0.7),
                       ),
                     ),
@@ -641,7 +656,11 @@ class ProviderReservationCard extends StatelessWidget {
                 ),
               ),
               Chip(
-                label: Text(_reservationStatusLabel(reservation.status)),
+                label: Text(
+                  context.l10n.providerReservationStatusLabel(
+                    reservation.status,
+                  ),
+                ),
                 backgroundColor: _reservationStatusColor(reservation.status),
               ),
             ],
@@ -653,17 +672,18 @@ class ProviderReservationCard extends StatelessWidget {
             children: [
               Chip(
                 label: Text(
-                  'Deposit \$${reservation.depositAmount.toStringAsFixed(0)}',
+                  context.l10n.depositNow(reservation.depositAmount),
                 ),
               ),
               Chip(
                 label: Text(
-                  'Payment ${_paymentStatusLabel(reservation.paymentStatus)}',
+                  context.l10n.paymentWithStatus(reservation.paymentStatus),
                 ),
               ),
               Chip(
                 label: Text(
-                  '${categoryLabel(reservation.category)} booking',
+                  '${context.l10n.categoryLabel(reservation.category)} '
+                  '${context.l10n.booking}',
                 ),
               ),
             ],
@@ -676,11 +696,13 @@ class ProviderReservationCard extends StatelessWidget {
               children: [
                 FilledButton(
                   onPressed: isProcessing ? null : onApprove,
-                  child: Text(isProcessing ? 'Working...' : 'Approve'),
+                  child: Text(
+                    isProcessing ? context.l10n.working : context.l10n.approve,
+                  ),
                 ),
                 OutlinedButton(
                   onPressed: isProcessing ? null : onReject,
-                  child: const Text('Reject'),
+                  child: Text(context.l10n.reject),
                 ),
               ],
             ),
@@ -690,34 +712,6 @@ class ProviderReservationCard extends StatelessWidget {
     );
   }
 }
-
-String categoryLabel(ServiceCategory category) => switch (category) {
-      ServiceCategory.hall => 'Hall',
-      ServiceCategory.car => 'Car',
-      ServiceCategory.photographer => 'Photographer',
-      ServiceCategory.entertainer => 'Entertainer',
-    };
-
-String _reservationStatusLabel(ReservationStatus status) => switch (status) {
-      ReservationStatus.hold => 'On hold',
-      ReservationStatus.pendingPayment => 'Pending payment',
-      ReservationStatus.confirmed => 'Confirmed',
-      ReservationStatus.pendingProvider => 'Awaiting decision',
-      ReservationStatus.rejected => 'Rejected',
-      ReservationStatus.cancelled => 'Cancelled',
-      ReservationStatus.completed => 'Completed',
-      ReservationStatus.refunded => 'Refunded',
-    };
-
-String _paymentStatusLabel(PaymentStatus status) => switch (status) {
-      PaymentStatus.unpaid => 'Unpaid',
-      PaymentStatus.depositPending => 'Deposit pending',
-      PaymentStatus.depositPaid => 'Deposit paid',
-      PaymentStatus.partiallyPaid => 'Partially paid',
-      PaymentStatus.paid => 'Paid',
-      PaymentStatus.refundPending => 'Refund review',
-      PaymentStatus.refunded => 'Refunded',
-    };
 
 Color _reservationStatusColor(ReservationStatus status) => switch (status) {
       ReservationStatus.confirmed ||

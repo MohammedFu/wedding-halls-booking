@@ -10,13 +10,13 @@ class _MockRequestContext extends Mock implements RequestContext {}
 
 void main() {
   group('GET /', () {
-    test('responds with a 200 and "Welcome to Down the Aisle!".', () {
+    test('responds with a 200 and "Welcome to Munasabati!".', () {
       final context = _MockRequestContext();
       final response = route.onRequest(context);
       expect(response.statusCode, equals(HttpStatus.ok));
       expect(
         response.body(),
-        completion(equals('Welcome to Down the Aisle!')),
+        completion(equals('Welcome to Munasabati!')),
       );
     });
   });

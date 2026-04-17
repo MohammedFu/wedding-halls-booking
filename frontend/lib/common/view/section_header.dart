@@ -4,13 +4,13 @@ import 'package:frontend/common/view/dta_icon.dart';
 import 'package:frontend/common/view/underlined_text.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/constants/assets.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     required this.title,
     super.key,
-    this.actionText = 'View All',
+    this.actionText,
     this.onActionTap,
     this.dense = false,
     this.actionAsset = Assets.iconArrowForward,
@@ -18,7 +18,7 @@ class SectionHeader extends StatelessWidget {
   });
 
   final String title;
-  final String actionText;
+  final String? actionText;
   final VoidCallback? onActionTap;
   final bool dense;
   final String? actionAsset;
@@ -34,8 +34,8 @@ class SectionHeader extends StatelessWidget {
             title,
             style: TextStyle(
               fontFamily: titleAlternateFont
-                  ? Constants.fontKantumruy
-                  : Constants.fontDMSerifDisplay,
+                  ? context.bodyFontFamily
+                  : context.displayFontFamily,
               fontSize: dense
                   ? titleAlternateFont
                       ? 14
@@ -52,7 +52,7 @@ class SectionHeader extends StatelessWidget {
             children: [
               ZoomTapDetector(
                 onTap: onActionTap,
-                child: UnderlinedText(actionText),
+                child: UnderlinedText(actionText ?? context.l10n.viewAll),
               ),
               if (actionAsset != null) const SizedBox(width: 8),
               if (actionAsset != null)

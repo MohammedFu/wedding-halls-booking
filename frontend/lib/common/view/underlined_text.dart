@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/common/view/app_colors.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class UnderlinedText extends StatelessWidget {
   const UnderlinedText(this.text, {super.key});
@@ -13,7 +13,7 @@ class UnderlinedText extends StatelessWidget {
       text,
       style: TextStyle(
         color: appColors.accent,
-        fontFamily: Constants.fontKantumruy,
+        fontFamily: context.bodyFontFamily,
         fontSize: 13,
         decoration: TextDecoration.underline,
         decorationColor: appColors.accent,

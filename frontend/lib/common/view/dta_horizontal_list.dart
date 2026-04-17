@@ -9,7 +9,7 @@ import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/home/model/dta_horizontal_list_data.dart';
 import 'package:frontend/features/home/view/status_label.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class DTAHorizontalList extends StatelessWidget {
   const DTAHorizontalList({
@@ -111,7 +111,7 @@ class DTAHorizontalList extends StatelessWidget {
                           child: Text(
                             itemData.itemTitle!,
                             style: listContext.titleSmall?.copyWith(
-                              fontFamily: Constants.fontKantumruy,
+                              fontFamily: listContext.bodyFontFamily,
                               fontWeight:
                                   itemSize == DTAHorizontalListItemSize.medium
                                       ? FontWeight.bold

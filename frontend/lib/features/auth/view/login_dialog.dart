@@ -7,7 +7,7 @@ import 'package:frontend/common/view/dta_button.dart';
 import 'package:frontend/common/view/dta_text_field.dart';
 import 'package:frontend/features/auth/provider/auth_providers.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 import 'package:frontend/utils/utils.dart';
 
 class LoginDialog extends ConsumerStatefulWidget {
@@ -43,11 +43,11 @@ class _LoginDialogState extends ConsumerState<LoginDialog> {
     return AlertDialog(
       scrollable: true,
       backgroundColor: appColors.primaryLight,
-      title: const Text(
-        'Login',
+      title: Text(
+        context.l10n.login,
         style: TextStyle(
           fontSize: 40,
-          fontFamily: Constants.fontDMSerifDisplay,
+          fontFamily: context.displayFontFamily,
         ),
       ),
       content: SizedBox(
@@ -59,22 +59,21 @@ class _LoginDialogState extends ConsumerState<LoginDialog> {
             children: [
               DTATextField(
                 useLightTheme: true,
-                labelText: 'E-mail',
+                labelText: context.l10n.emailLabel,
                 controller: emailController,
-                validator: (email) => email?.isEmail ?? false
-                    ? null
-                    : 'Please enter a valid e-mail',
+                validator: (email) =>
+                    email?.isEmail ?? false ? null : context.l10n.invalidEmail,
                 keyboardType: TextInputType.emailAddress,
               ),
               DTATextField(
                 useLightTheme: true,
-                labelText: 'Password',
+                labelText: context.l10n.passwordLabel,
                 isSecure: true,
                 isLastField: true,
                 controller: passwordController,
                 validator: (password) => password?.isNotEmpty ?? false
                     ? null
-                    : 'Please enter a password',
+                    : context.l10n.passwordRequired,
                 keyboardType: TextInputType.visiblePassword,
               ),
               if (loginState.hasError)
@@ -90,7 +89,7 @@ class _LoginDialogState extends ConsumerState<LoginDialog> {
                 const SizedBox(height: 24),
               DTAButton.filled(
                 enabled: !loginState.isLoading,
-                text: 'Submit',
+                text: context.l10n.submit,
                 onTap: () async {
                   if (formKey.currentState?.validate() ?? false) {
                     final request = LoginRequest(

@@ -9,7 +9,6 @@ import 'package:frontend/common/view/dta_text_field.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/features/auth/provider/auth_providers.dart';
 import 'package:frontend/features/auth/utils/password_validator.dart';
-import 'package:frontend/utils/constants.dart';
 import 'package:frontend/utils/extensions.dart';
 
 class SignUpDialog extends ConsumerStatefulWidget {
@@ -34,11 +33,11 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
     return AlertDialog(
       backgroundColor: appColors.accent,
       title: Text(
-        'Sign Up',
+        context.l10n.signUp,
         style: TextStyle(
           color: appColors.surface,
           fontSize: 40,
-          fontFamily: Constants.fontDMSerifDisplay,
+          fontFamily: context.displayFontFamily,
         ),
       ),
       content: SingleChildScrollView(
@@ -48,13 +47,13 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               DTATextField(
-                labelText: 'First Name',
+                labelText: context.l10n.firstNameLabel,
                 controller: nameController,
                 keyboardType: TextInputType.name,
                 maxLength: 10,
                 validator: (value) {
                   if (value?.isEmpty ?? false) {
-                    return 'Name cannot be empty';
+                    return context.l10n.nameCannotBeEmpty;
                   }
                   return null;
                 },
@@ -77,7 +76,7 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Text(
-                            g.name.capitalizeFirst,
+                            context.l10n.genderLabel(g),
                             style: context.bodyMedium?.copyWith(
                               color: gender == g
                                   ? appColors.secondaryDark
@@ -91,35 +90,38 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
                 ),
               ),
               DTATextField(
-                labelText: 'E-mail',
+                labelText: context.l10n.emailLabel,
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value?.isEmpty ?? false) {
-                    return 'E-mail cannot be empty';
+                    return context.l10n.emailCannotBeEmpty;
                   }
                   if (!(value?.isEmail ?? false)) {
-                    return 'Please enter a valid e-mail';
+                    return context.l10n.invalidEmail;
                   }
                   return null;
                 },
               ),
               DTATextField(
-                labelText: 'Password',
+                labelText: context.l10n.passwordLabel,
                 controller: passwordController,
                 keyboardType: TextInputType.visiblePassword,
                 isSecure: true,
-                validator: PasswordValidator.validateSignUpPassword,
+                validator: (value) => PasswordValidator.validateSignUpPassword(
+                  value,
+                  l10n: context.l10n,
+                ),
               ),
               DTATextField(
-                labelText: 'Repeat Password',
+                labelText: context.l10n.repeatPasswordLabel,
                 controller: repeatPasswordController,
                 keyboardType: TextInputType.visiblePassword,
                 isLastField: true,
                 isSecure: true,
                 validator: (value) {
                   if (value != passwordController.text) {
-                    return 'Passwords do not match!';
+                    return context.l10n.passwordsDoNotMatch;
                   }
                   return null;
                 },
@@ -129,7 +131,7 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
                     registerState.error?.toString() ??
-                        'Unexpected error occurred! Please try again later.',
+                        context.l10n.unexpectedErrorTryLater,
                     style: context.labelSmall?.copyWith(
                       color: appColors.primaryMedium,
                     ),
@@ -140,7 +142,7 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
                 const SizedBox(height: 24),
               DTAButton.filled(
                 enabled: !registerState.isLoading,
-                text: 'Submit',
+                text: context.l10n.submit,
                 backgroundColor: appColors.primaryDark,
                 onTap: () async {
                   if (formKey.currentState?.validate() ?? false) {
@@ -155,14 +157,14 @@ class _SignUpDialogState extends ConsumerState<SignUpDialog> {
                           ),
                         );
 
+                    if (!mounted) {
+                      return;
+                    }
                     final registerState = ref.read(authenticationProvider);
                     if (!registerState.hasError) {
                       context
                         ..pop<void>()
-                        ..showSnackbar(
-                          '✅ Registration successful! Please log in to '
-                          'continue.',
-                        );
+                        ..showSnackbar(context.l10n.registrationSuccessful);
                     }
                   }
                 },
