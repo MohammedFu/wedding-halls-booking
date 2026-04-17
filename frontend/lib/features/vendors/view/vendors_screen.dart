@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
 import 'package:frontend/features/marketplace/provider/marketplace_providers.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 import 'package:intl/intl.dart';
 
 class VendorsScreen extends ConsumerWidget {
@@ -36,19 +36,18 @@ class VendorsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                 children: [
                   Text(
-                    'Book your full event team',
+                    context.l10n.bookYourFullEventTeam,
                     style: TextStyle(
-                      fontFamily: Constants.fontDMSerifDisplay,
+                      fontFamily: context.displayFontFamily,
                       fontSize: 32,
                       color: appColors.secondaryDark,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Compare halls, cars, photographers, and entertainers '
-                    'in one workflow.',
+                    context.l10n.vendorsIntro,
                     style: TextStyle(
-                      fontFamily: Constants.fontKantumruy,
+                      fontFamily: context.bodyFontFamily,
                       fontSize: 15,
                       color: appColors.secondaryDark.withOpacity(0.7),
                     ),
@@ -66,7 +65,7 @@ class VendorsScreen extends ConsumerWidget {
                     runSpacing: 8,
                     children: [
                       FilterChip(
-                        label: const Text('All'),
+                        label: Text(context.l10n.all),
                         selected: selectedCategory == null,
                         onSelected: (_) => ref
                             .read(selectedCategoryProvider.notifier)
@@ -74,7 +73,7 @@ class VendorsScreen extends ConsumerWidget {
                       ),
                       ...ServiceCategory.values.map(
                         (category) => FilterChip(
-                          label: Text(_labelForCategory(category)),
+                          label: Text(context.l10n.categoryLabel(category)),
                           selected: selectedCategory == category,
                           onSelected: (_) => ref
                               .read(selectedCategoryProvider.notifier)
@@ -82,7 +81,7 @@ class VendorsScreen extends ConsumerWidget {
                         ),
                       ),
                       FilterChip(
-                        label: const Text('Instant only'),
+                        label: Text(context.l10n.instantOnly),
                         selected: instantOnly,
                         onSelected: (value) => ref
                             .read(instantOnlyProvider.notifier)
@@ -94,9 +93,7 @@ class VendorsScreen extends ConsumerWidget {
                   _CheckoutPanel(checkout: checkout, services: items),
                   const SizedBox(height: 20),
                   if (items.isEmpty)
-                    const _EmptyState(
-                      message: 'No services match the current filters yet.',
-                    )
+                    _EmptyState(message: context.l10n.noServicesMatchFilters)
                   else
                     ...items.map(
                       (service) => Padding(
@@ -112,7 +109,7 @@ class VendorsScreen extends ConsumerWidget {
           error: (error, _) => ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              _EmptyState(message: 'Could not load services.\n$error'),
+              _EmptyState(message: context.l10n.couldNotLoadServices(error)),
             ],
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -147,9 +144,9 @@ class _PlannerBar extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Planner settings',
+            context.l10n.plannerSettings,
             style: TextStyle(
-              fontFamily: Constants.fontDMSerifDisplay,
+              fontFamily: context.displayFontFamily,
               fontSize: 24,
               color: appColors.secondaryDark,
             ),
@@ -159,7 +156,7 @@ class _PlannerBar extends ConsumerWidget {
             children: [
               Expanded(
                 child: _PlannerField(
-                  label: 'Event date',
+                  label: context.l10n.eventDate,
                   value: DateFormat('EEE, MMM d').format(eventDate),
                   onTap: () async {
                     final picked = await showDatePicker(
@@ -179,7 +176,8 @@ class _PlannerBar extends ConsumerWidget {
               Expanded(
                 child: DropdownButtonFormField<int>(
                   value: startHour,
-                  decoration: const InputDecoration(labelText: 'Start hour'),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.startHour),
                   items: [
                     for (var hour = 9; hour <= 20; hour++)
                       DropdownMenuItem(
@@ -200,9 +198,11 @@ class _PlannerBar extends ConsumerWidget {
           const SizedBox(height: 12),
           DropdownButtonFormField<String?>(
             value: selectedCity,
-            decoration: const InputDecoration(labelText: 'City'),
+            decoration: InputDecoration(labelText: context.l10n.city),
             items: [
-              const DropdownMenuItem<String?>(child: Text('All cities')),
+              DropdownMenuItem<String?>(
+                child: Text(context.l10n.allCities),
+              ),
               ...cities.map(
                 (city) => DropdownMenuItem<String?>(
                   value: city,
@@ -278,9 +278,9 @@ class _CheckoutPanel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Unified checkout',
+                context.l10n.unifiedCheckout,
                 style: TextStyle(
-                  fontFamily: Constants.fontDMSerifDisplay,
+                  fontFamily: context.displayFontFamily,
                   fontSize: 24,
                   color: appColors.surface,
                 ),
@@ -288,12 +288,12 @@ class _CheckoutPanel extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 selectedServices.isEmpty
-                    ? 'Add services below to build your event order.'
+                    ? context.l10n.addServicesBelow
                     : selectedServices
                         .map((service) => service.title)
                         .join('  -  '),
                 style: TextStyle(
-                  fontFamily: Constants.fontKantumruy,
+                  fontFamily: context.bodyFontFamily,
                   color: appColors.surface.withOpacity(0.85),
                 ),
               ),
@@ -315,20 +315,18 @@ class _CheckoutPanel extends StatelessWidget {
               if (checkout.quote != null) ...[
                 const SizedBox(height: 16),
                 Text(
-                  'Deposit now: '
-                  '\$${checkout.quote!.depositAmount.toStringAsFixed(0)}',
+                  context.l10n.depositNow(checkout.quote!.depositAmount),
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.surface,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
-                  'Total package value: '
-                  '\$${checkout.quote!.totalAmount.toStringAsFixed(0)}',
+                  context.l10n.totalPackageValue(checkout.quote!.totalAmount),
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.surface.withOpacity(0.85),
                   ),
                 ),
@@ -337,10 +335,12 @@ class _CheckoutPanel extends StatelessWidget {
                   checkout.confirmation == null) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Payment intent: ${checkout.depositIntent!.provider} '
-                  '${checkout.depositIntent!.status}',
+                  context.l10n.paymentIntent(
+                    checkout.depositIntent!.provider,
+                    checkout.depositIntent!.status,
+                  ),
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.surface.withOpacity(0.85),
                   ),
                 ),
@@ -348,10 +348,11 @@ class _CheckoutPanel extends StatelessWidget {
               if (checkout.confirmation != null) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Reservation status: '
-                  '${checkout.confirmation!.order.status.name}',
+                  context.l10n.reservationStatus(
+                    checkout.confirmation!.order.status,
+                  ),
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.primaryMedium,
                     fontWeight: FontWeight.w700,
                   ),
@@ -361,7 +362,10 @@ class _CheckoutPanel extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   checkout.error!,
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: context.bodyFontFamily,
+                  ),
                 ),
               ],
               const SizedBox(height: 16),
@@ -375,7 +379,9 @@ class _CheckoutPanel extends StatelessWidget {
                               .read(checkoutControllerProvider.notifier)
                               .createHoldAndQuote(),
                       child: Text(
-                        checkout.isLoading ? 'Working...' : 'Hold & quote',
+                        checkout.isLoading
+                            ? context.l10n.working
+                            : context.l10n.holdAndQuote,
                       ),
                     ),
                   ),
@@ -393,7 +399,7 @@ class _CheckoutPanel extends StatelessWidget {
                         foregroundColor: appColors.surface,
                         side: BorderSide(color: appColors.surface),
                       ),
-                      child: const Text('Pay demo deposit'),
+                      child: Text(context.l10n.payDemoDeposit),
                     ),
                   ),
                 ],
@@ -459,11 +465,13 @@ class _ServiceCard extends ConsumerWidget {
                         color: appColors.primaryLight,
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: Text(_labelForCategory(service.category)),
+                      child: Text(context.l10n.categoryLabel(service.category)),
                     ),
                     const Spacer(),
                     Text(
-                      service.instantBookable ? 'Instant' : 'Approval',
+                      service.instantBookable
+                          ? context.l10n.instant
+                          : context.l10n.approval,
                       style: TextStyle(
                         color: service.instantBookable
                             ? Colors.green.shade700
@@ -477,7 +485,7 @@ class _ServiceCard extends ConsumerWidget {
                 Text(
                   service.title,
                   style: TextStyle(
-                    fontFamily: Constants.fontDMSerifDisplay,
+                    fontFamily: context.displayFontFamily,
                     fontSize: 28,
                     color: appColors.secondaryDark,
                   ),
@@ -487,7 +495,7 @@ class _ServiceCard extends ConsumerWidget {
                   '${service.provider.businessName} - '
                   '${service.city} - ${service.location}',
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.secondaryDark.withOpacity(0.7),
                   ),
                 ),
@@ -495,7 +503,7 @@ class _ServiceCard extends ConsumerWidget {
                 Text(
                   service.description,
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     color: appColors.secondaryDark,
                     height: 1.45,
                   ),
@@ -510,11 +518,12 @@ class _ServiceCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'From \$${service.pricingRule.basePrice.toStringAsFixed(0)} '
-                  '- deposit '
-                  '${(service.pricingRule.depositPercentage * 100).round()}%',
+                  context.l10n.availabilityPricing(
+                    service.pricingRule.basePrice,
+                    (service.pricingRule.depositPercentage * 100).round(),
+                  ),
                   style: TextStyle(
-                    fontFamily: Constants.fontKantumruy,
+                    fontFamily: context.bodyFontFamily,
                     fontWeight: FontWeight.w700,
                     color: appColors.accent,
                   ),
@@ -527,7 +536,7 @@ class _ServiceCard extends ConsumerWidget {
                         onPressed: () => ref
                             .read(checkoutControllerProvider.notifier)
                             .addService(service, eventDate, startHour),
-                        child: const Text('Add to event order'),
+                        child: Text(context.l10n.addToEventOrder),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -568,17 +577,10 @@ class _EmptyState extends StatelessWidget {
         message,
         textAlign: TextAlign.center,
         style: TextStyle(
-          fontFamily: Constants.fontKantumruy,
+          fontFamily: context.bodyFontFamily,
           color: appColors.secondaryDark,
         ),
       ),
     );
   }
 }
-
-String _labelForCategory(ServiceCategory category) => switch (category) {
-      ServiceCategory.hall => 'Hall',
-      ServiceCategory.car => 'Car',
-      ServiceCategory.photographer => 'Photographer',
-      ServiceCategory.entertainer => 'Entertainer',
-    };

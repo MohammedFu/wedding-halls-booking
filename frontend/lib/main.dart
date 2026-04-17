@@ -11,8 +11,12 @@ import 'package:frontend/common/providers.dart';
 import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/features/auth/view/authentication_screen.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
+import 'package:frontend/l10n/app_localizations.dart';
+import 'package:frontend/utils/constants.dart';
 import 'package:frontend/utils/extensions.dart';
 import 'package:frontend/utils/utils.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
@@ -24,6 +28,11 @@ Future<void> main() async {
     orElse: () => kDebugMode ? AppEnvironment.dev : AppEnvironment.prod,
   );
   await dotenv.load(fileName: 'dotenv.${appEnv.name}');
+  await Future.wait([
+    initializeDateFormatting('ar'),
+    initializeDateFormatting('en'),
+  ]);
+  Intl.defaultLocale = AppLocalizations.defaultLocale.languageCode;
   unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -80,9 +89,13 @@ class _AppState extends ConsumerState<App> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: AppLocalizations.defaultLocale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       themeMode: ThemeMode.light,
       theme: ThemeData(
         useMaterial3: true,
+        fontFamily: Constants.fontElMessiri,
         textSelectionTheme: TextSelectionThemeData(
           cursorColor: appColors.primaryDark,
           selectionColor: appColors.secondaryMedium,

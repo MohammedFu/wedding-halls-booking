@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class DTAButton extends StatelessWidget {
   const DTAButton.filled({
@@ -65,7 +65,7 @@ class DTAButton extends StatelessWidget {
             text,
             style: TextStyle(
               color: filled ? appColors.surface : null,
-              fontFamily: Constants.fontDMSerifDisplay,
+              fontFamily: context.displayFontFamily,
               fontSize: 16,
             ),
             maxLines: 1,

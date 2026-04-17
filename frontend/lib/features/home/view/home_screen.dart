@@ -9,6 +9,7 @@ import 'package:frontend/features/home/view/setup_profile_section.dart';
 import 'package:frontend/features/home/view/task_quick_details_card.dart';
 import 'package:frontend/features/home/view/upcoming_task_card.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,10 +20,10 @@ class HomeScreen extends ConsumerWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const Stack(
+            Stack(
               children: [
-                SetupProfileSection(),
-                DTAAppBar(title: 'Welcome'),
+                const SetupProfileSection(),
+                DTAAppBar(title: context.l10n.welcome),
               ],
             ),
             const SizedBox(height: 12),
@@ -47,9 +48,9 @@ class HomeScreen extends ConsumerWidget {
                       _ => Assets.iconBiBell,
                     },
                     title: switch (index) {
-                      0 => 'Wedding',
-                      1 => 'Budget',
-                      _ => 'Task $index',
+                      0 => context.l10n.wedding,
+                      1 => context.l10n.budget,
+                      _ => context.l10n.taskLabel(index),
                     },
                     value: switch (index) {
                       0 => '163',
@@ -57,9 +58,9 @@ class HomeScreen extends ConsumerWidget {
                       _ => '80',
                     },
                     valueUnit: switch (index) {
-                      0 => 'Days',
-                      1 => '% Spent',
-                      _ => '% Done',
+                      0 => context.l10n.days,
+                      1 => context.l10n.spentPercent,
+                      _ => context.l10n.donePercent,
                     },
                     onTap: () {},
                   );
@@ -67,57 +68,57 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
             DTAHorizontalList(
-              title: 'Tasks',
+              title: context.l10n.tasks,
               items: [
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Food Menu',
+                  itemTitle: context.l10n.foodMenu,
                   isCompleted: false,
                   onTap: () {},
                 ),
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Guest List',
+                  itemTitle: context.l10n.guestList,
                   isCompleted: true,
                   onTap: () {},
                 ),
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Vendor',
+                  itemTitle: context.l10n.vendor,
                   isCompleted: false,
                   onTap: () {},
                 ),
               ],
             ),
             DTAHorizontalList(
-              title: 'Vendors',
+              title: context.l10n.vendors,
               itemSize: DTAHorizontalListItemSize.small,
               items: [
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Decor',
+                  itemTitle: context.l10n.decor,
                   onTap: () {},
                 ),
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Makeup',
+                  itemTitle: context.l10n.makeup,
                   onTap: () {},
                 ),
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Caterer',
+                  itemTitle: context.l10n.caterer,
                   onTap: () {},
                 ),
                 DTAHorizontalListData(
                   imageUrl: fakeTaskImage,
-                  itemTitle: 'Clothing',
+                  itemTitle: context.l10n.clothing,
                   onTap: () {},
                 ),
               ],
             ),
             const CustomPackageAdvertisement(),
             DTAHorizontalList(
-              title: 'Trending Today',
+              title: context.l10n.trendingToday,
               tags: const ['#goldlehnga'],
               itemSize: DTAHorizontalListItemSize.large,
               items: [

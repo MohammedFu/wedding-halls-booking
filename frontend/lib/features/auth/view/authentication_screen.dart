@@ -7,7 +7,7 @@ import 'package:frontend/common/view/onion_dome_clipper.dart';
 import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/auth/view/login_dialog.dart';
 import 'package:frontend/features/auth/view/sign_up_dialog.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class AuthenticationScreen extends StatelessWidget {
   const AuthenticationScreen({super.key});
@@ -65,27 +65,24 @@ class AuthenticationScreen extends StatelessWidget {
                                 horizontal: 80,
                               ),
                               child: Text(
-                                'Down the Aisle',
+                                context.l10n.appName,
                                 style: TextStyle(
                                   color: appColors.primaryDark,
-                                  fontSize: 40,
-                                  fontFamily: Constants.fontDMSerifDisplay,
+                                  fontSize: 30,
+                                  fontFamily: context.displayFontFamily,
                                 ),
                                 textAlign: TextAlign.center,
-                                maxLines: 2,
+                                maxLines: 1,
                               ),
                             ),
                             const SizedBox(height: 19),
-                            const Padding(
+                            Padding(
                               padding: EdgeInsets.symmetric(horizontal: 40),
                               child: Text(
-                                'Have the wedding of your dreams '
-                                'without giving up on your dreams.'
-                                '\n\nAll your wedding planning needs '
-                                'in one place.',
+                                context.l10n.authHeroSubtitle,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontFamily: Constants.fontKrylon,
+                                  fontFamily: context.decorativeFontFamily,
                                 ),
                                 textAlign: TextAlign.center,
                                 maxLines: 5,
@@ -93,7 +90,7 @@ class AuthenticationScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 19),
                             DTAButton.filled(
-                              text: 'Sign Up',
+                              text: context.l10n.signUp,
                               onTap: () => showModal<void>(
                                 context: context,
                                 builder: (_) => const SignUpDialog(),
@@ -101,7 +98,7 @@ class AuthenticationScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             DTAButton.outlined(
-                              text: 'Login',
+                              text: context.l10n.login,
                               onTap: () => showModal<void>(
                                 context: context,
                                 builder: (_) => const LoginDialog(),
@@ -116,17 +113,17 @@ class AuthenticationScreen extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            bottom: -92,
-            child: SizedBox(
-              width: 600,
-              height: 310,
-              child: Image.asset(
-                Assets.imageFlowers,
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
+          // Positioned(
+          //   bottom: -92,
+          //   child: SizedBox(
+          //     width: 600,
+          //     height: 310,
+          //     child: Image.asset(
+          //       Assets.imageFlowers,
+          //       fit: BoxFit.cover,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

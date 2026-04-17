@@ -10,7 +10,7 @@ import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/auth/provider/auth_providers.dart';
 import 'package:frontend/features/auth/view/authentication_screen.dart';
 import 'package:frontend/features/main/provider/main_screen_state.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class DTAAppBar extends ConsumerWidget {
   const DTAAppBar({required this.title, super.key});
@@ -45,14 +45,14 @@ class DTAAppBar extends ConsumerWidget {
             Align(
               child: Text(
                 title,
-                style: const TextStyle(
-                  fontFamily: Constants.fontDMSerifDisplay,
+                style: TextStyle(
+                  fontFamily: context.displayFontFamily,
                   fontSize: 18,
                 ),
               ),
             ),
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: ZoomTapDetector(
                 onTap: sheetController.openDrawer,
                 child: Container(
@@ -80,7 +80,7 @@ class DTAAppBar extends ConsumerWidget {
               ),
             ),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -95,7 +95,7 @@ class DTAAppBar extends ConsumerWidget {
                   PopupMenuButton<dynamic>(
                     itemBuilder: (_) => [
                       PopupMenuItem(
-                        child: const Text('Logout'),
+                        child: Text(context.l10n.logout),
                         onTap: () async {
                           await authenticator.logout();
                           if (context.mounted) {

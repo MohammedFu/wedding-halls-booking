@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:frontend/common/view/app_colors.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class DTATextField extends StatefulWidget {
   const DTATextField({
@@ -53,7 +53,6 @@ class _DTATextFieldState extends State<DTATextField> {
   );
   late final secondaryTextStyle = TextStyle(
     color: widget.useLightTheme ? appColors.secondaryDark : appColors.surface,
-    fontFamily: Constants.fontKrylon,
   );
 
   @override
@@ -74,8 +73,12 @@ class _DTATextFieldState extends State<DTATextField> {
           errorBorder: borderWithPrimaryColor,
           focusedErrorBorder: borderWithSurfaceColor,
           labelText: widget.labelText,
-          labelStyle: secondaryTextStyle,
-          helperStyle: secondaryTextStyle,
+          labelStyle: secondaryTextStyle.copyWith(
+            fontFamily: context.decorativeFontFamily,
+          ),
+          helperStyle: secondaryTextStyle.copyWith(
+            fontFamily: context.decorativeFontFamily,
+          ),
           errorStyle: TextStyle(color: appColors.primaryMedium),
           prefixIcon: widget.prefixIcon,
           suffixIcon: !widget.isSecure
@@ -106,7 +109,7 @@ class _DTATextFieldState extends State<DTATextField> {
           color: widget.useLightTheme
               ? appColors.secondaryDark
               : appColors.surface,
-          fontFamily: !localIsSecure ? Constants.fontKrylon : null,
+          fontFamily: !localIsSecure ? context.decorativeFontFamily : null,
         ),
         validator: widget.validator,
       ),

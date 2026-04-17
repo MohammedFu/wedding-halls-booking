@@ -7,7 +7,7 @@ import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/main/provider/main_screen_state.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class BottomNavBar extends ConsumerStatefulWidget {
   const BottomNavBar({super.key});
@@ -46,7 +46,7 @@ class BottomNavBarState extends ConsumerState<BottomNavBar> {
             children: [
               BottomNavBarItem(
                 asset: Assets.iconBottomNavHome,
-                label: 'Home',
+                label: context.l10n.home,
                 selected: selectedScreen == MainScreenType.home,
                 onTap: () => screenChanger.changeScreen(
                   MainScreenType.home,
@@ -54,7 +54,7 @@ class BottomNavBarState extends ConsumerState<BottomNavBar> {
               ),
               BottomNavBarItem(
                 asset: Assets.iconBottomNavDash,
-                label: 'Dashboard',
+                label: context.l10n.dashboard,
                 selected: selectedScreen == MainScreenType.dashboard,
                 onTap: () => screenChanger.changeScreen(
                   MainScreenType.dashboard,
@@ -62,7 +62,7 @@ class BottomNavBarState extends ConsumerState<BottomNavBar> {
               ),
               BottomNavBarItem(
                 asset: Assets.iconBottomNavInspire,
-                label: 'Inspire',
+                label: context.l10n.inspire,
                 selected: selectedScreen == MainScreenType.inspire,
                 onTap: () => screenChanger.changeScreen(
                   MainScreenType.inspire,
@@ -70,7 +70,7 @@ class BottomNavBarState extends ConsumerState<BottomNavBar> {
               ),
               BottomNavBarItem(
                 asset: Assets.iconBottomNavVendors,
-                label: 'Vendors',
+                label: context.l10n.vendors,
                 selected: selectedScreen == MainScreenType.vendors,
                 onTap: () => screenChanger.changeScreen(
                   MainScreenType.vendors,
@@ -78,7 +78,7 @@ class BottomNavBarState extends ConsumerState<BottomNavBar> {
               ),
               BottomNavBarItem(
                 asset: Assets.iconBottomNavCollab,
-                label: 'Collab',
+                label: context.l10n.collab,
                 selected: selectedScreen == MainScreenType.collab,
                 onTap: () => screenChanger.changeScreen(
                   MainScreenType.collab,
@@ -138,7 +138,7 @@ class BottomNavBarItem extends StatelessWidget {
                 style: context.bodyLarge?.copyWith(
                   color: color,
                   fontSize: 12,
-                  fontFamily: Constants.fontKantumruy,
+                  fontFamily: context.bodyFontFamily,
                   fontWeight: selected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),

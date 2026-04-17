@@ -1,6 +1,6 @@
-# Down The Aisle (Backend 💾)
+# مناسباتي (Backend 💾)
 
-This package contains all API-related code for the `Down The Aisle` system.
+This package contains all API-related code for the `مناسباتي` system.
 
 ## 🎬 Getting Started
 

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/view/dta_button.dart';
 import 'package:frontend/common/view/dta_text_field.dart';
 import 'package:frontend/features/home/provider/setup_profile_dialog_providers.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 import 'package:frontend/utils/utils.dart';
 import 'package:intl/intl.dart';
 
@@ -45,17 +45,16 @@ class _SetupProfileDialogState extends ConsumerState<SetupProfileDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(
-        'Set up Profile',
+        context.l10n.setUpProfile,
         style: context.headlineMedium?.copyWith(
-          fontFamily: Constants.fontDMSerifDisplay,
+          fontFamily: context.displayFontFamily,
         ),
       ),
       content: SingleChildScrollView(
         child: Column(
           children: [
             Text(
-              'Tell us more about the details of your wedding to allow us to '
-              'help you better:',
+              context.l10n.setUpProfileDescription,
               style: context.bodyLarge,
             ),
             ConstrainedBox(
@@ -63,7 +62,7 @@ class _SetupProfileDialogState extends ConsumerState<SetupProfileDialog> {
               child: Column(
                 children: [
                   DTATextField(
-                    labelText: 'Wedding Budget',
+                    labelText: context.l10n.weddingBudget,
                     controller: budgetController,
                     keyboardType: TextInputType.number,
                     useLightTheme: true,
@@ -83,7 +82,7 @@ class _SetupProfileDialogState extends ConsumerState<SetupProfileDialog> {
                         dateController.text = dateFormat.format(dateTime);
                       }
                     },
-                    labelText: 'Wedding Date',
+                    labelText: context.l10n.weddingDate,
                     controller: dateController,
                     useLightTheme: true,
                     keyboardType: TextInputType.datetime,
@@ -94,7 +93,7 @@ class _SetupProfileDialogState extends ConsumerState<SetupProfileDialog> {
             ),
             const SizedBox(height: 16),
             DTAButton.filled(
-              text: 'Save',
+              text: context.l10n.save,
               onTap: () {
                 profileUpdater.updateState(
                   weddingBudget: int.tryParse(budgetController.text) ?? 0,

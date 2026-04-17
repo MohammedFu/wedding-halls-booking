@@ -2,7 +2,7 @@ import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/common/view/dta_icon.dart';
 import 'package:frontend/constants/assets.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class StatusLabel extends StatelessWidget {
   const StatusLabel({
@@ -27,10 +27,10 @@ class StatusLabel extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          isCompleted ? 'Completed' : 'Pending',
+          isCompleted ? context.l10n.completed : context.l10n.pending,
           style: context.bodySmall?.copyWith(
             color: contentColor,
-            fontFamily: Constants.fontKantumruy,
+            fontFamily: context.bodyFontFamily,
             height: 1.5,
           ),
         ),

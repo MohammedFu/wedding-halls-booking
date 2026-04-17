@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/common/view/zoom_tap_animation.dart';
 import 'package:frontend/features/main/provider/main_screen_state.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class TopSheet extends ConsumerWidget {
   const TopSheet({super.key});
@@ -69,17 +69,17 @@ class TopSheet extends ConsumerWidget {
                         Column(
                           children: [
                             SizedBox(height: context.mqViewPadding.top + 8),
-                            const Text(
-                              'Down the Aisle',
+                            Text(
+                              context.l10n.appName,
                               style: TextStyle(
-                                fontFamily: Constants.fontDMSerifDisplay,
+                                fontFamily: context.displayFontFamily,
                                 fontSize: 28,
                               ),
                             ),
-                            const Text(
-                              'Your own wedding companion',
+                            Text(
+                              context.l10n.appTagline,
                               style: TextStyle(
-                                fontFamily: Constants.fontKrylon,
+                                fontFamily: context.decorativeFontFamily,
                                 fontSize: 16,
                                 fontStyle: FontStyle.italic,
                               ),
@@ -120,13 +120,14 @@ class TopSheet extends ConsumerWidget {
                                           ),
                                           child: Text(
                                             switch (index) {
-                                              1 => 'Terms & Conditions',
-                                              _ => 'Privacy Policy',
+                                              1 =>
+                                                context.l10n.termsAndConditions,
+                                              _ => context.l10n.privacyPolicy,
                                             },
                                             style: TextStyle(
                                               color: appColors.secondaryLight,
                                               fontFamily:
-                                                  Constants.fontElMessiri,
+                                                  context.bodyFontFamily,
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
                                             ),

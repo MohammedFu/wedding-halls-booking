@@ -1,6 +1,6 @@
-# Down The Aisle (Frontend) 🖥️📱🌐
+# مناسباتي (Frontend) 🖥️📱🌐
 
-This module contains the frontend app code for the `Down The Aisle` system.
+This module contains the frontend app code for the `مناسباتي` system.
 
 ## 🎬 Getting Started
 
@@ -13,42 +13,45 @@ and it does so with the help of environment variables. The name of the environme
 
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "frontend",
-            "cwd": "frontend",
-            "request": "launch",
-            "type": "dart",
-            "toolArgs": ["--dart-define", "APP_ENV=dev"]
-        },
-        {
-            "name": "frontend (profile mode)",
-            "cwd": "frontend",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "profile",
-            "toolArgs": ["--dart-define", "APP_ENV=dev"]
-        },
-        {
-            "name": "frontend (release mode)",
-            "cwd": "frontend",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "release"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "frontend",
+      "cwd": "frontend",
+      "request": "launch",
+      "type": "dart",
+      "toolArgs": ["--dart-define", "APP_ENV=dev"]
+    },
+    {
+      "name": "frontend (profile mode)",
+      "cwd": "frontend",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "toolArgs": ["--dart-define", "APP_ENV=dev"]
+    },
+    {
+      "name": "frontend (release mode)",
+      "cwd": "frontend",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release"
+    }
+  ]
 }
 ```
+
 > For IntelliJ based IDEs, you should be able to set up the same by clicking on `Edit Configurations` and adding the same settings as above
 
-The module also utilises [dotenv](https://pub.dev/packages/dotenv) for secret management and it requires you to manually create 2 files in the `down_the_aisle/frontend/` directory:
+The module also utilises [dotenv](https://pub.dev/packages/dotenv) for secret management and it requires you to manually create 2 files in the `munasabati/frontend/` directory:
 
 1. dotenv.dev
 2. dotenv.prod
 
 and both the files should contain the following key(s) (with their value(s)):
+
 ```env
 BASE_URL=http://localhost:8080
 ```
+
 > The value above is meant for the `dev` environment to work properly when running the `backend` dart-frog module on `localhost`. For the `prod` environment to work, you will need to set up a project on https://globe.dev and deploy the `backend` app on it (its instructions are given in `backend` module's [README.md](../backend/README.md)).

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/common/view/app_colors.dart';
 import 'package:frontend/constants/assets.dart';
 import 'package:frontend/features/main/view/main_screen.dart';
-import 'package:frontend/utils/constants.dart';
+import 'package:frontend/utils/extensions.dart';
 
 class InProgressScreen extends StatelessWidget {
   const InProgressScreen({super.key});
@@ -22,10 +22,10 @@ class InProgressScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              '🚧\nThis feature is a work-in-progress',
+              context.l10n.featureInProgress,
               style: TextStyle(
                 color: appColors.secondaryDark,
-                fontFamily: Constants.fontDMSerifDisplay,
+                fontFamily: context.displayFontFamily,
                 fontSize: 24,
               ),
               textAlign: TextAlign.center,
